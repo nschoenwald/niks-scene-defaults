@@ -3,6 +3,8 @@
 [![Foundry VTT](https://img.shields.io/badge/Foundry%20VTT-V14-orange.svg)](https://foundryvtt.com)
 [![Systems](https://img.shields.io/badge/Systems-Any-blue.svg)](https://foundryvtt.com/packages/systems)
 [![Latest Release](https://img.shields.io/github/v/release/nschoenwald/niks-scene-defaults?color=purple)](https://github.com/nschoenwald/niks-scene-defaults/releases/latest)
+[![Latest Downloads](https://img.shields.io/github/downloads/nschoenwald/niks-scene-defaults/latest/module.zip?label=latest%20downloads)](https://github.com/nschoenwald/niks-scene-defaults/releases/latest)
+[![Total Downloads](https://img.shields.io/github/downloads/nschoenwald/niks-scene-defaults/module.zip?label=total%20downloads)](https://github.com/nschoenwald/niks-scene-defaults/releases)
 
 Choose the settings new scenes start with, once, instead of changing them on every scene. Works with **any game system** in **Foundry VTT v14**.
 
