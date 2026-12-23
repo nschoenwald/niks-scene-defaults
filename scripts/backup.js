@@ -1,5 +1,5 @@
 import { DATA_VERSION, DEFAULT_PRESET_ID, MODULE_ID, SETTINGS, warn } from "./constants.js";
-import { fieldKey, getFieldIndex } from "./fields.js";
+import { choiceContext, fieldKey, getFieldIndex, getFullFieldLabel } from "./fields.js";
 import { cleanValue, countOverrides, emptyPreset, getData, setData } from "./presets.js";
 
 /**
@@ -46,7 +46,8 @@ export function exportToFile() {
 /**
  * Read and check an export payload.
  * @param {object} payload  Parsed export file.
- * @returns {{settings: object, count: number, skipped: string[]}}  Cleaned settings, ready to store.
+ * @returns {{settings: object, count: number, skipped: string[]}}  Cleaned settings, ready to store. `count` is the
+ *   number of settings in the default preset.
  * @throws {Error} With a localized message when the file can't be used.
  */
 export function readExport(payload) {
@@ -92,10 +93,13 @@ export async function importData(payload) {
   return { count, skipped };
 }
 
-/** Pick a JSON file, confirm, and import it. */
+/**
+ * Pick a JSON file, confirm, and import it.
+ * @returns {Promise<boolean>}  Whether something was imported
+ */
 export async function importFromFile() {
   const file = await pickFile();
-  if ( !file ) return;
+  if ( !file ) return false;
 
   let payload;
   let parsed;
@@ -105,25 +109,29 @@ export async function importFromFile() {
   } catch (err) {
     warn("Import failed:", err);
     ui.notifications.error("NSD.Notifications.ImportFailed", { localize: true, format: { error: err.message } });
-    return;
+    return false;
   }
 
   const name = foundry.utils.escapeHTML(file.name);
-  const content = parsed.settings[SETTINGS.presets]
-    ? game.i18n.format("NSD.Import.Content", { name, count: parsed.count })
+  const presets = parsed.settings[SETTINGS.presets]?.presets;
+  const content = presets
+    ? game.i18n.format("NSD.Import.ContentPresets", {
+      name, presets: presets.map(p => foundry.utils.escapeHTML(p.name)).join(", ")
+    })
     : game.i18n.format("NSD.Import.ContentSettingsOnly", { name });
   const confirmed = await foundry.applications.api.DialogV2.confirm({
     window: { title: "NSD.Import.Title", icon: "fa-solid fa-file-import" },
     content: `<p>${content}</p>`,
     modal: true
   });
-  if ( !confirmed ) return;
+  if ( !confirmed ) return false;
 
   const { skipped } = await importData(payload);
   ui.notifications.info("NSD.Notifications.Imported", { localize: true, format: { name: file.name } });
   if ( skipped.length ) {
-    ui.notifications.warn("NSD.Notifications.ImportSkipped", { localize: true, format: { fields: skipped.join(", ") } });
+    ui.notifications.warn("NSD.Notifications.ImportSkipped", { localize: true, format: { fields: [...new Set(skipped)].join(", ") } });
   }
+  return true;
 }
 
 /* -------------------------------------------- */
@@ -141,15 +149,16 @@ function cleanPreset(raw, skipped) {
     : raw.id === DEFAULT_PRESET_ID ? game.i18n.localize("NSD.Preset.DefaultName") : raw.id;
   const preset = emptyPreset(raw.id, name);
   const index = getFieldIndex();
+  const context = choiceContext(raw.scene);
   for ( const part of ["scene", "level"] ) {
     const values = raw[part];
     if ( !values || (typeof values !== "object") ) continue;
     for ( const [path, rawValue] of Object.entries(values) ) {
       const entry = index.get(fieldKey(path, part === "level"));
-      const { value, error } = entry ? cleanValue(entry, rawValue) : { error: "unknown field" };
+      const { value, error } = entry ? cleanValue(entry, rawValue, context) : { error: "unknown field" };
       if ( error ) {
         warn(`Import: field "${path}" of preset "${name}" ignored: ${error}`);
-        skipped.push(entry ? game.i18n.localize(entry.def.label ?? entry.field.label ?? path) : path);
+        skipped.push(entry ? getFullFieldLabel(entry) : path);
         continue;
       }
       preset[part][path] = value;

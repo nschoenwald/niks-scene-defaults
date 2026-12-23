@@ -1,1 +1,23 @@
-<p class="hint nsd-intro">{{localize "NSD.Config.Intro"}}</p>
+<header class="nsd-header">
+    <div class="nsd-preset-bar">
+        <label for="{{rootId}}-preset">{{localize "NSD.Preset.Label"}}</label>
+        <select id="{{rootId}}-preset" class="nsd-preset-select">
+            {{#each presets as |preset|}}
+            <option value="{{preset.id}}" {{#if preset.selected}}selected{{/if}}>{{preset.label}}</option>
+            {{/each}}
+        </select>
+        <button type="button" class="icon fa-solid fa-plus" data-action="addPreset" data-tooltip
+                aria-label="{{localize "NSD.Preset.Add"}}"></button>
+        <button type="button" class="icon fa-solid fa-copy" data-action="duplicatePreset" data-tooltip
+                aria-label="{{localize "NSD.Preset.Duplicate"}}"></button>
+        <button type="button" class="icon fa-solid fa-pen" data-action="renamePreset" data-tooltip
+                aria-label="{{localize "NSD.Preset.Rename"}}"></button>
+        <button type="button" class="icon fa-solid fa-star" data-action="defaultPreset" data-tooltip
+                aria-label="{{localize "NSD.Preset.MakeDefault"}}" {{#if isDefault}}disabled{{/if}}></button>
+        <button type="button" class="icon fa-solid fa-trash" data-action="deletePreset" data-tooltip
+                aria-label="{{localize "NSD.Preset.Delete"}}" {{#if isOnly}}disabled{{/if}}></button>
+        <button type="button" class="icon fa-solid fa-paint-roller" data-action="applyToScenes" data-tooltip
+                aria-label="{{localize "NSD.Apply.Open"}}"></button>
+    </div>
+    <p class="hint">{{localize "NSD.Config.IntroPresets"}}</p>
+</header>

@@ -17,41 +17,76 @@
     },
     "Config": {
       "Title": "Szenen-Standards",
-      "Intro": "Angehakte Einstellungen werden für jede neue Szene verwendet. Nicht angehakte behalten den Foundry-Wert, der ausgegraut angezeigt wird.",
       "Override": "Diesen Wert für neue Szenen verwenden",
       "ClearAll": "Alle abwählen",
       "Export": "Exportieren",
       "ExportHint": "Speichert die Szenen-Standards und die Moduleinstellungen in einer JSON-Datei. Nicht gespeicherte Änderungen in diesem Fenster sind nicht enthalten.",
       "Import": "Importieren",
-      "ImportHint": "Lädt Szenen-Standards aus einer JSON-Datei und ersetzt die aktuellen."
+      "ImportHint": "Lädt Szenen-Standards aus einer JSON-Datei und ersetzt die aktuellen.",
+      "IntroPresets": "Neue Szenen beginnen mit den angehakten Einstellungen der Standardvorlage. Nicht angehakte behalten den Foundry-Wert, der ausgegraut angezeigt wird. Erst beim Speichern wird alles übernommen.",
+      "Unavailable": "{value} (nicht verfügbar)"
     },
     "Preset": {
-      "DefaultName": "Standard"
+      "DefaultName": "Standard",
+      "Label": "Vorlage",
+      "Name": "Name",
+      "NewName": "Neue Vorlage",
+      "IsDefault": "{name} (Standard)",
+      "Foundry": "Foundry-Standards",
+      "Add": "Vorlage hinzufügen",
+      "Duplicate": "Vorlage duplizieren",
+      "Rename": "Vorlage umbenennen",
+      "MakeDefault": "Als Standard für neue Szenen verwenden",
+      "Delete": "Vorlage löschen"
     },
     "Context": {
-      "SaveAsDefaults": "Als Szenen-Standard speichern"
+      "SaveAsDefaults": "Als Szenen-Standard speichern",
+      "ApplyDefaults": "Szenen-Standards anwenden"
     },
     "Dialog": {
       "SaveTitle": "Als Szenen-Standard speichern",
-      "SaveContent": "Die aktuellen Szenen-Standards durch die Einstellungen von <strong>{name}</strong> ersetzen? {count} Einstellungen dieser Szene weichen von den Foundry-Standards ab und werden für neue Szenen verwendet. Alle anderen Einstellungen werden abgewählt.",
-      "SaveNone": "Alle Einstellungen von <strong>{name}</strong> entsprechen den Foundry-Standards. Speichern leert die Szenen-Standards."
+      "SaveInfo": "{count} Einstellungen von <strong>{name}</strong> weichen von den Foundry-Standards ab und werden gespeichert. Alle anderen Einstellungen der Vorlage werden abgewählt.",
+      "SaveInfoNone": "Alle Einstellungen von <strong>{name}</strong> entsprechen den Foundry-Standards. Die Vorlage wird leer sein.",
+      "SaveNoSize": "Breite und Höhe gehören zum Kartenbild und werden nicht gespeichert.",
+      "SaveTarget": "Speichern in",
+      "SaveReplace": "Ersetzen: {name}",
+      "SaveNew": "Neue Vorlage: {name}"
     },
     "Import": {
       "Title": "Szenen-Standards importieren",
-      "Content": "Die aktuellen Szenen-Standards und Moduleinstellungen durch die aus <em>{name}</em> ersetzen? {count} Einstellungen werden für neue Szenen verwendet. Nicht gespeicherte Änderungen im Einstellungsfenster gehen verloren.",
       "ContentSettingsOnly": "Die Moduleinstellungen aus <em>{name}</em> importieren? Die Datei enthält keine Szenen-Standards.",
       "NotAnExport": "Keine Exportdatei von Nik's Scene Defaults.",
-      "NewerVersion": "Die Datei wurde mit einer neueren Version von Nik's Scene Defaults erstellt. Aktualisiere zuerst das Modul."
+      "NewerVersion": "Die Datei wurde mit einer neueren Version von Nik's Scene Defaults erstellt. Aktualisiere zuerst das Modul.",
+      "ContentPresets": "Alle aktuellen Vorlagen und Moduleinstellungen durch die aus <em>{name}</em> ersetzen? Vorlagen in der Datei: {presets}. Nicht gespeicherte Änderungen im Einstellungsfenster gehen verloren."
     },
     "Notifications": {
       "Saved": "Szenen-Standards gespeichert.",
-      "SavedFromScene": "Szenen-Standards von {name} übernommen.",
-      "InvalidValues": "Einige Werte waren ungültig und wurden nicht gespeichert: {fields}",
       "Skipped": "Szenen-Standards „{name}“: Einige Werte waren ungültig und wurden nicht angewendet: {fields}",
       "Exported": "Szenen-Standards nach {filename} exportiert.",
       "Imported": "Szenen-Standards aus {name} importiert.",
       "ImportFailed": "Import fehlgeschlagen: {error}",
-      "ImportSkipped": "Einige Werte der Datei werden nicht unterstützt oder sind ungültig und wurden nicht importiert: {fields}"
+      "ImportSkipped": "Einige Werte der Datei werden nicht unterstützt oder sind ungültig und wurden nicht importiert: {fields}",
+      "SavedToPreset": "Einstellungen von {name} in der Vorlage {preset} gespeichert.",
+      "InvalidFields": "Nicht gespeichert. Bitte prüfe die markierten Einstellungen: {fields}",
+      "ChangedElsewhere": "Die Szenen-Standards wurden an anderer Stelle geändert. Wenn du dieses Fenster speicherst, ersetzt du diese Änderungen.",
+      "SaveFirst": "Speichere zuerst deine Änderungen.",
+      "EmptyPreset": "In dieser Vorlage ist nichts angehakt.",
+      "Applied": "Geänderte Szenen: {count}"
+    },
+    "Fields": {
+      "SizeHint": "Wenn du die Größe hier festlegst, passt Foundry neue Szenen nicht mehr an die Größe ihres Kartenbilds an. Lass Breite und Höhe abgewählt, um das beizubehalten."
+    },
+    "Apply": {
+      "Open": "Auf vorhandene Szenen anwenden",
+      "Title": "Szenen-Standards anwenden",
+      "Intro": "Ersetzt die Einstellungen der angehakten Szenen durch die der Vorlage. Klicke eine Szene an, um die Änderungen zu sehen. Szenengröße, Rand, Rastertyp und Rastergröße werden nie verändert.",
+      "SelectAll": "Alle auswählen",
+      "Search": "Szenen suchen",
+      "Changes": "Änderungen: {count}",
+      "NoChanges": "Keine Änderungen",
+      "NoScenes": "Diese Welt hat noch keine Szenen.",
+      "Submit": "Auf Szenen anwenden ({count})",
+      "Confirm": "Die Vorlage <strong>{name}</strong> auf die ausgewählten Szenen ({count}) anwenden? Das kann nicht rückgängig gemacht werden."
     }
   }
 }

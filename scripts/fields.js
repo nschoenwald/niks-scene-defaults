@@ -5,13 +5,20 @@
  * - `path`: property path on the Scene (or on the default Level when `level` is true).
  * - `level`: the value lives on the Scene's default Level (V14 moved background colour etc. there).
  * - `label`: localization key, when the schema field has no label of its own (or a misleading one).
- * - `step`, `choices`, `blank`: passed to the input.
+ * - `hint`: localization key, when the schema field's own hint needs replacing.
+ * - `step`, `blank`: passed to the input.
+ * - `choices`: function returning the allowed values as `{value: label}`. It gets a context (`choiceContext()`), and
+ *   values that aren't listed are invalid.
+ * - `required`: an empty value is invalid, although the schema field would accept it.
  * - `field`: a function returning a custom DataField, for properties without a usable schema field.
  * - `geometry`: changing it on a scene with content would misalign walls, tokens and tiles with the map, so it is
- *   never applied to imported scenes.
+ *   never applied to imported or existing scenes, nor to a new scene that comes with placed content.
  */
 
 const { fields } = foundry.data;
+
+/** Lazily built tabs, see `getFieldTabs()`. */
+let fieldTabs = null;
 
 /** Lazily built index of every supported field, keyed by `scene:<path>` / `level:<path>`. */
 let fieldIndex = null;
@@ -20,7 +27,7 @@ let fieldIndex = null;
  * @returns {Array<{id: string, icon: string, fieldsets: Array<{legend: string, hint?: string, fields: object[]}>}>}
  */
 export function getFieldTabs() {
-  return [
+  return fieldTabs ??= [
     {
       id: "basics",
       icon: "fa-solid fa-image",
@@ -46,9 +53,15 @@ export function getFieldTabs() {
           legend: "SCENE.Properties",
           fields: [
             { path: "background.color", level: true, label: "SCENE.FIELDS.backgroundColor.label" },
-            { path: "width", geometry: true },
-            { path: "height", geometry: true },
+            { path: "width", geometry: true, required: true },
+            { path: "height", geometry: true, required: true, hint: "NSD.Fields.SizeHint" },
             { path: "padding", step: 0.05, geometry: true }
+          ]
+        },
+        {
+          legend: "SCENE.FIELDS.weather.label",
+          fields: [
+            { path: "weather", choices: () => getWeatherTypes(), blank: "COMMON.None" }
           ]
         }
       ]
@@ -137,7 +150,8 @@ export function getFieldTabs() {
         {
           legend: "SCENE.Audio",
           fields: [
-            { path: "playlist", choices: () => getPlaylists(), blank: "" }
+            { path: "playlist", choices: () => getPlaylists(), blank: "" },
+            { path: "playlistSound", choices: context => getPlaylistSounds(context), blank: "" }
           ]
         },
         {
@@ -155,7 +169,8 @@ export function getFieldTabs() {
 
 /**
  * All supported fields, each with its resolved DataField.
- * @returns {Map<string, {key: string, path: string, level: boolean, field: DataField, def: object}>}
+ * @returns {Map<string, {key: string, path: string, level: boolean, legend: string, field: DataField,
+ *   def: object}>}
  */
 export function getFieldIndex() {
   if ( fieldIndex ) return fieldIndex;
@@ -169,7 +184,7 @@ export function getFieldIndex() {
           continue;
         }
         const key = fieldKey(def.path, def.level);
-        fieldIndex.set(key, { key, path: def.path, level: !!def.level, field, def });
+        fieldIndex.set(key, { key, path: def.path, level: !!def.level, legend: fieldset.legend, field, def });
       }
     }
   }
@@ -183,6 +198,48 @@ export function getFieldIndex() {
  */
 export function fieldKey(path, level = false) {
   return `${level ? "level" : "scene"}:${path}`;
+}
+
+/**
+ * The label of a field, as shown in the settings window.
+ * @param {{path: string, field: DataField, def: object}} entry
+ * @returns {string}
+ */
+export function getFieldLabel(entry) {
+  return game.i18n.localize(entry.def.label || entry.field.label || entry.path);
+}
+
+/**
+ * The label of a field with its section, for places without the tabs around it ("Enabled" alone says little).
+ * @param {{legend: string, path: string, field: DataField, def: object}} entry
+ * @returns {string}
+ */
+export function getFullFieldLabel(entry) {
+  const label = getFieldLabel(entry);
+  const legend = game.i18n.localize(entry.legend);
+  return legend === label ? label : `${legend} › ${label}`;
+}
+
+/**
+ * Labels for `skipped` property paths. A path is looked up on the scene first, then on the level.
+ * @param {string[]} paths
+ * @returns {string[]}
+ */
+export function getPathLabels(paths) {
+  const index = getFieldIndex();
+  return paths.map(path => {
+    const entry = index.get(fieldKey(path)) ?? index.get(fieldKey(path, true));
+    return entry ? getFullFieldLabel(entry) : path;
+  });
+}
+
+/**
+ * What the choices of a field can depend on.
+ * @param {Record<string, *>} [sceneValues]  Flat scene values of the preset or scene
+ * @returns {{playlist: string|null}}
+ */
+export function choiceContext(sceneValues) {
+  return { playlist: sceneValues?.playlist || null };
 }
 
 /**
@@ -246,7 +303,21 @@ function getTransitionTypes() {
 }
 
 function getPlaylists() {
-  return Object.fromEntries(game.playlists.contents
+  return Object.fromEntries([...game.playlists.contents]
     .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang))
     .map(p => [p.id, p.name]));
+}
+
+function getPlaylistSounds({ playlist } = {}) {
+  const sounds = game.playlists.get(playlist)?.sounds.contents ?? [];
+  return Object.fromEntries([...sounds]
+    .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang))
+    .map(s => [s.id, s.name]));
+}
+
+function getWeatherTypes() {
+  return Object.entries(CONFIG.weatherEffects).reduce((types, [key, value]) => {
+    types[key] = game.i18n.localize(value.label);
+    return types;
+  }, {});
 }

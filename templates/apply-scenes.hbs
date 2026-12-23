@@ -1,0 +1,29 @@
+<div class="nsd-scenes scrollable">
+    {{#each scenes as |scene|}}
+    <div class="nsd-scene{{#if scene.disabled}} nsd-inactive{{/if}}" data-name="{{scene.name}}">
+        <input type="checkbox" class="nsd-scene-select" value="{{scene.id}}" aria-label="{{scene.name}}"
+               {{#if scene.checked}}checked{{/if}} {{#if scene.disabled}}disabled{{/if}}>
+        {{#if scene.disabled}}
+        <div class="nsd-scene-title">
+            <span class="nsd-scene-name">{{scene.name}}</span>
+            <span class="hint">{{scene.summary}}</span>
+        </div>
+        {{else}}
+        <details>
+            <summary class="nsd-scene-title">
+                <span class="nsd-scene-name">{{scene.name}}{{#if scene.folder}}
+                    <span class="hint">{{scene.folder}}</span>{{/if}}</span>
+                <span class="hint">{{scene.summary}}</span>
+            </summary>
+            <ul>
+                {{#each scene.changes as |change|}}
+                <li>{{change.label}}: {{change.from}} → <strong>{{change.to}}</strong></li>
+                {{/each}}
+            </ul>
+        </details>
+        {{/if}}
+    </div>
+    {{else}}
+    <p class="hint">{{localize "NSD.Apply.NoScenes"}}</p>
+    {{/each}}
+</div>

@@ -1,18 +1,52 @@
-/* Nik's Scene Defaults: settings window */
+/* Nik's Scene Defaults: settings window and "Apply to Scenes" window.
+   Colors come from Foundry's own theme variables, so both follow the light and dark setting of Core Apps. */
 
 .niks-scene-defaults {
   --nsd-inactive-opacity: 0.55;
+  --nsd-invalid-color: var(--color-level-error, #c03535);
 }
 
 .niks-scene-defaults .window-content {
   overflow: hidden;
 }
 
-.niks-scene-defaults .nsd-intro {
-  margin: 0;
+/* Header with the preset bar */
+.niks-scene-defaults .nsd-header {
+  display: flex;
   flex: none;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
+.niks-scene-defaults .nsd-header .hint {
+  margin: 0;
+}
+
+.niks-scene-defaults .nsd-preset-bar,
+.niks-scene-defaults .nsd-apply-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.niks-scene-defaults .nsd-preset-bar > label {
+  flex: none;
+  margin-right: 0.25rem;
+  font-weight: bold;
+}
+
+.niks-scene-defaults .nsd-preset-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.niks-scene-defaults .nsd-preset-bar > button {
+  flex: 0 0 2rem;
+  width: 2rem;
+  padding: 0;
+}
+
+/* Tabs */
 .niks-scene-defaults nav.tabs {
   flex: none;
 }
@@ -37,6 +71,64 @@
   opacity: var(--nsd-inactive-opacity);
 }
 
+.niks-scene-defaults .form-group.nsd-row.nsd-invalid {
+  outline: 1px solid var(--nsd-invalid-color);
+  outline-offset: 3px;
+}
+
 .niks-scene-defaults .form-group.nsd-row > .hint {
   padding-left: calc(var(--checkbox-size, 1rem) + 0.5rem);
+}
+
+/* Apply to Scenes */
+.niks-scene-defaults .nsd-apply-tools > .nsd-select-all,
+.niks-scene-defaults .nsd-scene > .nsd-scene-select {
+  flex: none;
+  margin: 0 0.5rem 0 0;
+}
+
+.niks-scene-defaults .nsd-scenes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.niks-scene-defaults .nsd-scene {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.25rem 0;
+}
+
+.niks-scene-defaults .nsd-scene[hidden] {
+  display: none;
+}
+
+.niks-scene-defaults .nsd-scene.nsd-inactive {
+  opacity: var(--nsd-inactive-opacity);
+}
+
+.niks-scene-defaults .nsd-scene > details,
+.niks-scene-defaults .nsd-scene > .nsd-scene-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.niks-scene-defaults .nsd-scene-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.niks-scene-defaults .nsd-scene summary {
+  cursor: pointer;
+}
+
+.niks-scene-defaults .nsd-scene-title > .hint {
+  flex: none;
+  margin: 0;
+}
+
+.niks-scene-defaults .nsd-scene ul {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
 }

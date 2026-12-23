@@ -1,0 +1,16 @@
+<header class="nsd-header">
+    <div class="nsd-preset-bar">
+        <label for="{{rootId}}-preset">{{localize "NSD.Preset.Label"}}</label>
+        <select id="{{rootId}}-preset" class="nsd-preset-select">
+            {{#each presets as |preset|}}
+            <option value="{{preset.id}}" {{#if preset.selected}}selected{{/if}}>{{preset.label}}</option>
+            {{/each}}
+        </select>
+    </div>
+    <p class="hint">{{localize "NSD.Apply.Intro"}}</p>
+    <div class="nsd-apply-tools">
+        <input type="checkbox" class="nsd-select-all" data-tooltip aria-label="{{localize "NSD.Apply.SelectAll"}}">
+        <input type="search" class="nsd-search" value="{{search}}" placeholder="{{localize "NSD.Apply.Search"}}"
+               aria-label="{{localize "NSD.Apply.Search"}}" autocomplete="off">
+    </div>
+</header>

@@ -17,41 +17,76 @@
     },
     "Config": {
       "Title": "Scene Defaults",
-      "Intro": "Checked settings are used for every new scene. Unchecked settings keep Foundry's value, shown greyed out.",
       "Override": "Use this value for new scenes",
       "ClearAll": "Uncheck All",
       "Export": "Export",
       "ExportHint": "Save the scene defaults and the module settings to a JSON file. Unsaved changes in this window are not included.",
       "Import": "Import",
-      "ImportHint": "Load scene defaults from a JSON file, replacing the current ones."
+      "ImportHint": "Load scene defaults from a JSON file, replacing the current ones.",
+      "IntroPresets": "New scenes start with the checked settings of the default preset. Unchecked settings keep Foundry's value, shown greyed out. Nothing is stored until you save.",
+      "Unavailable": "{value} (not available)"
     },
     "Preset": {
-      "DefaultName": "Default"
+      "DefaultName": "Default",
+      "Label": "Preset",
+      "Name": "Name",
+      "NewName": "New Preset",
+      "IsDefault": "{name} (default)",
+      "Foundry": "Foundry's defaults",
+      "Add": "Add Preset",
+      "Duplicate": "Duplicate Preset",
+      "Rename": "Rename Preset",
+      "MakeDefault": "Use as Default for New Scenes",
+      "Delete": "Delete Preset"
     },
     "Context": {
-      "SaveAsDefaults": "Save as Scene Defaults"
+      "SaveAsDefaults": "Save as Scene Defaults",
+      "ApplyDefaults": "Apply Scene Defaults"
     },
     "Dialog": {
       "SaveTitle": "Save as Scene Defaults",
-      "SaveContent": "Replace the current scene defaults with the settings of <strong>{name}</strong>? {count} settings of this scene differ from Foundry's defaults and will be used for new scenes. All other settings are unchecked.",
-      "SaveNone": "All settings of <strong>{name}</strong> match Foundry's defaults. Saving clears the scene defaults."
+      "SaveInfo": "{count} settings of <strong>{name}</strong> differ from Foundry's defaults and will be saved. All other settings of the preset are unchecked.",
+      "SaveInfoNone": "All settings of <strong>{name}</strong> match Foundry's defaults. The preset will be empty.",
+      "SaveNoSize": "Its width and height belong to its map image and are not saved.",
+      "SaveTarget": "Save to",
+      "SaveReplace": "Replace: {name}",
+      "SaveNew": "New preset: {name}"
     },
     "Import": {
       "Title": "Import Scene Defaults",
-      "Content": "Replace the current scene defaults and module settings with the ones in <em>{name}</em>? {count} settings will be used for new scenes. Unsaved changes in the settings window are lost.",
       "ContentSettingsOnly": "Import the module settings from <em>{name}</em>? The file contains no scene defaults.",
       "NotAnExport": "Not a Nik's Scene Defaults export.",
-      "NewerVersion": "The file was made with a newer version of Nik's Scene Defaults. Update the module first."
+      "NewerVersion": "The file was made with a newer version of Nik's Scene Defaults. Update the module first.",
+      "ContentPresets": "Replace all current presets and module settings with the ones in <em>{name}</em>? Presets in the file: {presets}. Unsaved changes in the settings window are lost."
     },
     "Notifications": {
       "Saved": "Scene defaults saved.",
-      "SavedFromScene": "Scene defaults taken from {name}.",
-      "InvalidValues": "Some values were invalid and not saved: {fields}",
       "Skipped": "Scene defaults \"{name}\": some values were invalid and not applied: {fields}",
       "Exported": "Scene defaults exported to {filename}.",
       "Imported": "Scene defaults imported from {name}.",
       "ImportFailed": "Import failed: {error}",
-      "ImportSkipped": "Some values in the file are not supported or invalid and were not imported: {fields}"
+      "ImportSkipped": "Some values in the file are not supported or invalid and were not imported: {fields}",
+      "SavedToPreset": "Settings of {name} saved to the preset {preset}.",
+      "InvalidFields": "Not saved. Please check the marked settings: {fields}",
+      "ChangedElsewhere": "The scene defaults were changed elsewhere. Saving this window replaces those changes.",
+      "SaveFirst": "Save your changes first.",
+      "EmptyPreset": "This preset has no checked settings.",
+      "Applied": "Scenes changed: {count}"
+    },
+    "Fields": {
+      "SizeHint": "If you set the size here, Foundry no longer fits new scenes to the size of their map image. Leave width and height unchecked to keep that."
+    },
+    "Apply": {
+      "Open": "Apply to Existing Scenes",
+      "Title": "Apply Scene Defaults",
+      "Intro": "Replaces the settings of the scenes you check with those of the preset. Click a scene to see what changes. Scene size, padding, grid type and grid size are never changed.",
+      "SelectAll": "Select all",
+      "Search": "Search scenes",
+      "Changes": "Changes: {count}",
+      "NoChanges": "Nothing to change",
+      "NoScenes": "This world has no scenes yet.",
+      "Submit": "Apply to Scenes ({count})",
+      "Confirm": "Apply the preset <strong>{name}</strong> to the selected scenes ({count})? This can't be undone."
     }
   }
 }
